@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-mcp-component": {
       "apiName": "activate-mcp-component",
-      "description": "Marks an MCP component as active and triggers a build verification check.",
+      "description": "Activates a registered MCP component, making its tools and resources available to the Web4 runtime.",
       "displayName": "Activate MCP Component",
       "operations": [
         {
@@ -11,12 +11,30 @@
         }
       ],
       "parameters": {
-        "componentId": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ComponentId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "componentName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ComponentName",
           "required": true,
           "typeClasses": []
         },
@@ -26,15 +44,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "displayName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisplayName",
           "required": true,
           "typeClasses": []
         },
@@ -127,21 +136,39 @@
           "required": false,
           "typeClasses": []
         },
-        "lastBuildAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastBuildAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "runtime": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Runtime",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resourceCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ResourceCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "toolCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ToolCount",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "compile-kotoba-state": {
       "apiName": "compile-kotoba-state",
-      "description": "Compiles a Kotoba S-form state definition to WASM and updates the compiledAt timestamp.",
+      "description": "Compiles a .kotoba S-form source into WASM binary and updates the state digest.",
       "displayName": "Compile Kotoba State",
       "operations": [
         {
@@ -178,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "compiledAt": {
           "dataType": {
             "type": "timestamp"
@@ -276,21 +312,39 @@
             }
           }
         },
-        "isTerminal": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsTerminal",
-          "required": true,
-          "typeClasses": []
-        },
-        "stateName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StateName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "stateCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "StateCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "stateDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StateDigest",
           "required": true,
           "typeClasses": []
         },
@@ -320,6 +374,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "wasmReady": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "WasmReady",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.compile-kotoba-state",
@@ -327,7 +390,7 @@
     },
     "deploy-token-contract": {
       "apiName": "deploy-token-contract",
-      "description": "Initiates an on-chain deployment of a Solidity token contract via the associated deployment pipeline.",
+      "description": "Initiates on-chain deployment of the Solidity token contract via Foundry scripts.",
       "displayName": "Deploy Token Contract",
       "operations": [
         {
@@ -336,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "chainId": {
           "dataType": {
             "type": "integer"
@@ -369,7 +441,7 @@
           },
           "description": "",
           "displayName": "DeployedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -452,22 +524,40 @@
             }
           }
         },
-        "isMinter": {
+        "minterEnabled": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsMinter",
+          "displayName": "MinterEnabled",
           "required": false,
           "typeClasses": []
         },
-        "tokenSymbol": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TokenSymbol",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "safeThreshold": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SafeThreshold",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,7 +584,7 @@
     },
     "promote-model-asset": {
       "apiName": "promote-model-asset",
-      "description": "Promotes a model asset from development to available status for inference use.",
+      "description": "Promotes a model asset from staging to production, updating promotion status and timestamp.",
       "displayName": "Promote Model Asset",
       "operations": [
         {
@@ -503,6 +593,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -592,12 +691,12 @@
             }
           }
         },
-        "isAvailable": {
+        "isPromoted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAvailable",
+          "displayName": "IsPromoted",
           "required": false,
           "typeClasses": []
         },
@@ -610,13 +709,13 @@
           "required": true,
           "typeClasses": []
         },
-        "modelId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ModelId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "parameterCount": {
@@ -628,12 +727,30 @@
           "required": true,
           "typeClasses": []
         },
-        "storagePath": {
+        "promotedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PromotedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StoragePath",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "storageSizeGb": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "StorageSizeGb",
           "required": false,
           "typeClasses": []
         },
@@ -661,7 +778,7 @@
     },
     "trigger-deployment-pipeline": {
       "apiName": "trigger-deployment-pipeline",
-      "description": "Manually triggers a deployment pipeline run and records the lastRunAt timestamp.",
+      "description": "Creates and starts a new deployment pipeline run for a Web4 component release.",
       "displayName": "Trigger Deployment Pipeline",
       "operations": [
         {
@@ -670,6 +787,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -759,48 +894,48 @@
             }
           }
         },
-        "isHealthy": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsHealthy",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "lastRunAt": {
+        "pipelineStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PipelineStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastRunAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "pipelineId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PipelineId",
+          "displayName": "StartedAt",
           "required": true,
           "typeClasses": []
         },
-        "targetEnvironment": {
+        "triggeredBy": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetEnvironment",
-          "required": true,
-          "typeClasses": []
-        },
-        "triggerType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TriggerType",
+          "displayName": "TriggeredBy",
           "required": true,
           "typeClasses": []
         },
@@ -828,7 +963,7 @@
     },
     "validate-build-manifest": {
       "apiName": "validate-build-manifest",
-      "description": "Runs validation checks on a build manifest and updates the isValid flag.",
+      "description": "Runs structural and dependency validation against the build manifest and records the result.",
       "displayName": "Validate Build Manifest",
       "operations": [
         {
@@ -837,13 +972,22 @@
         }
       ],
       "parameters": {
-        "buildTool": {
+        "buildTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "BuildTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BuildTool",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -853,6 +997,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "dependencyCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DependencyCount",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -900,15 +1053,6 @@
             }
           }
         },
-        "generatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "GeneratedAt",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -944,30 +1088,39 @@
             }
           }
         },
-        "isValid": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsValid",
-          "required": false,
-          "typeClasses": []
-        },
-        "manifestId": {
+        "manifestDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ManifestId",
+          "displayName": "ManifestDigest",
           "required": true,
           "typeClasses": []
         },
-        "sourceArtifact": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceArtifact",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetPlatform": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetPlatform",
           "required": true,
           "typeClasses": []
         },
@@ -988,6 +1141,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "validationPassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ValidationPassed",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.validate-build-manifest",
@@ -996,117 +1158,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-web4 under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BuildManifest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1115,20 +1269,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "modelAsset",
-          "cardinality": "ONE",
-          "displayName": "modelAsset",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ModelAsset.model-asset-referenced-by.BuildManifest",
-          "objectTypeApiName": "ModelAsset",
+          "apiName": "componentRecords",
+          "cardinality": "MANY",
+          "displayName": "componentRecords",
+          "linkTypeRid": "ri.BuildManifest.build-manifest-for-component.McpComponent",
+          "objectTypeApiName": "McpComponent",
           "status": "ACTIVE"
         },
         {
-          "apiName": "validatedContracts",
+          "apiName": "pipelineRecords",
           "cardinality": "MANY",
-          "displayName": "validatedContracts",
-          "linkTypeRid": "ri.BuildManifest.build-manifest-validates.TokenContract",
-          "objectTypeApiName": "TokenContract",
+          "displayName": "pipelineRecords",
+          "linkTypeRid": "ri.BuildManifest.manifest-triggers-pipeline.DeploymentPipeline",
+          "objectTypeApiName": "DeploymentPipeline",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.web4-otonami-pipeline-to-repository-anchor.BuildManifest",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.web4-otonami-pipeline-to-canonical-parent.BuildManifest",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1136,7 +1307,7 @@
         "aliases": [],
         "apiName": "BuildManifest",
         "datasources": [],
-        "description": "A manifest artifact produced by build tooling to track component or model build state.",
+        "description": "Declarative manifest describing a Web4 MCP component build target, its dependencies, and compilation constraints.",
         "displayName": "Build Manifest",
         "icon": {
           "color": "#2D72D2",
@@ -1146,12 +1317,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "buildTool": {
+          "buildTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "BuildTimestamp",
+            "rid": "ri.BuildManifest.buildTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BuildTool",
-            "rid": "ri.BuildManifest.buildTool",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BuildManifest.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1164,6 +1347,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.BuildManifest.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dependencyCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DependencyCount",
+            "rid": "ri.BuildManifest.dependencyCount",
             "status": {
               "type": "active"
             },
@@ -1206,18 +1401,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GeneratedAt",
-            "rid": "ri.BuildManifest.generatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1230,36 +1413,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isValid": {
+          "manifestDigest": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsValid",
-            "rid": "ri.BuildManifest.isValid",
+            "displayName": "ManifestDigest",
+            "rid": "ri.BuildManifest.manifestDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manifestId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ManifestId",
-            "rid": "ri.BuildManifest.manifestId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BuildManifest.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceArtifact": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceArtifact",
-            "rid": "ri.BuildManifest.sourceArtifact",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BuildManifest.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetPlatform": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetPlatform",
+            "rid": "ri.BuildManifest.targetPlatform",
             "status": {
               "type": "active"
             },
@@ -1289,6 +1484,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "validationPassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ValidationPassed",
+            "rid": "ri.BuildManifest.validationPassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.BuildManifest",
@@ -1300,7 +1507,7 @@
     "DeploymentPipeline": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1309,20 +1516,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "contract",
-          "cardinality": "ONE",
-          "displayName": "contract",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TokenContract.token-contract-deployed-via.DeploymentPipeline",
+          "apiName": "tokenRecords",
+          "cardinality": "MANY",
+          "displayName": "tokenRecords",
+          "linkTypeRid": "ri.DeploymentPipeline.pipeline-deploys-token.TokenContract",
           "objectTypeApiName": "TokenContract",
           "status": "ACTIVE"
         },
         {
-          "apiName": "trackedComponents",
+          "apiName": "modelRecords",
           "cardinality": "MANY",
-          "displayName": "trackedComponents",
-          "linkTypeRid": "ri.DeploymentPipeline.deployment-pipeline-tracks.McpComponent",
-          "objectTypeApiName": "McpComponent",
+          "displayName": "modelRecords",
+          "linkTypeRid": "ri.DeploymentPipeline.pipeline-promotes-model.ModelAsset",
+          "objectTypeApiName": "ModelAsset",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "manifestRecord",
+          "cardinality": "ONE",
+          "displayName": "manifestRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BuildManifest.manifest-triggers-pipeline.DeploymentPipeline",
+          "objectTypeApiName": "BuildManifest",
           "status": "ACTIVE"
         }
       ],
@@ -1330,7 +1545,7 @@
         "aliases": [],
         "apiName": "DeploymentPipeline",
         "datasources": [],
-        "description": "A CI/CD pipeline definition for deploying contracts or components to target environments.",
+        "description": "Orchestrated deployment pipeline instance tracking the lifecycle of a Web4 component release.",
         "displayName": "Deployment Pipeline",
         "icon": {
           "color": "#2D72D2",
@@ -1340,6 +1555,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DeploymentPipeline.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.DeploymentPipeline.completedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1400,60 +1639,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isHealthy": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsHealthy",
-            "rid": "ri.DeploymentPipeline.isHealthy",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DeploymentPipeline.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastRunAt": {
+          "pipelineStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PipelineStatus",
+            "rid": "ri.DeploymentPipeline.pipelineStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DeploymentPipeline.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastRunAt",
-            "rid": "ri.DeploymentPipeline.lastRunAt",
+            "displayName": "StartedAt",
+            "rid": "ri.DeploymentPipeline.startedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pipelineId": {
+          "triggeredBy": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PipelineId",
-            "rid": "ri.DeploymentPipeline.pipelineId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetEnvironment": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TargetEnvironment",
-            "rid": "ri.DeploymentPipeline.targetEnvironment",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "triggerType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TriggerType",
-            "rid": "ri.DeploymentPipeline.triggerType",
+            "displayName": "TriggeredBy",
+            "rid": "ri.DeploymentPipeline.triggeredBy",
             "status": {
               "type": "active"
             },
@@ -1494,7 +1733,7 @@
     "KotobaState": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1503,11 +1742,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "component",
-          "cardinality": "ONE",
-          "displayName": "component",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.McpComponent.mcp-component-uses-state.KotobaState",
+          "apiName": "componentRecords",
+          "cardinality": "MANY",
+          "displayName": "componentRecords",
+          "linkTypeRid": "ri.KotobaState.kotoba-state-for-component.McpComponent",
           "objectTypeApiName": "McpComponent",
           "status": "ACTIVE"
         }
@@ -1516,8 +1754,8 @@
         "aliases": [],
         "apiName": "KotobaState",
         "datasources": [],
-        "description": "A Kotoba S-form state machine definition governing application lifecycle transitions.",
-        "displayName": "Kotoba State Definition",
+        "description": "Compiled Kotoba S-form state machine definition used by the Web4 WASM runtime for UI and desktop state transitions.",
+        "displayName": "Kotoba State",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1526,6 +1764,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaState.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "compiledAt": {
             "dataType": {
               "type": "timestamp"
@@ -1598,24 +1848,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isTerminal": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsTerminal",
-            "rid": "ri.KotobaState.isTerminal",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaState.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stateName": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StateName",
-            "rid": "ri.KotobaState.stateName",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaState.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stateCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "StateCount",
+            "rid": "ri.KotobaState.stateCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stateDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StateDigest",
+            "rid": "ri.KotobaState.stateDigest",
             "status": {
               "type": "active"
             },
@@ -1657,6 +1931,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "wasmReady": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "WasmReady",
+            "rid": "ri.KotobaState.wasmReady",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.KotobaState",
@@ -1668,7 +1954,7 @@
     "McpComponent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1677,20 +1963,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "stateDefinitions",
-          "cardinality": "MANY",
-          "displayName": "stateDefinitions",
-          "linkTypeRid": "ri.McpComponent.mcp-component-uses-state.KotobaState",
-          "objectTypeApiName": "KotobaState",
+          "apiName": "manifestRecord",
+          "cardinality": "ONE",
+          "displayName": "manifestRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BuildManifest.build-manifest-for-component.McpComponent",
+          "objectTypeApiName": "BuildManifest",
           "status": "ACTIVE"
         },
         {
-          "apiName": "pipeline",
+          "apiName": "stateRecord",
           "cardinality": "ONE",
-          "displayName": "pipeline",
+          "displayName": "stateRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DeploymentPipeline.deployment-pipeline-tracks.McpComponent",
-          "objectTypeApiName": "DeploymentPipeline",
+          "linkTypeRid": "ri.KotobaState.kotoba-state-for-component.McpComponent",
+          "objectTypeApiName": "KotobaState",
           "status": "ACTIVE"
         }
       ],
@@ -1698,7 +1985,7 @@
         "aliases": [],
         "apiName": "McpComponent",
         "datasources": [],
-        "description": "A Model Context Protocol component providing tooling or state integration for the Web4 application.",
+        "description": "A Model Context Protocol component registered in the Web4 registry, exposing tool and resource capabilities.",
         "displayName": "MCP Component",
         "icon": {
           "color": "#2D72D2",
@@ -1708,12 +1995,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "componentId": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.McpComponent.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ComponentId",
-            "rid": "ri.McpComponent.componentId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.McpComponent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "componentName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ComponentName",
+            "rid": "ri.McpComponent.componentName",
             "status": {
               "type": "active"
             },
@@ -1726,18 +2037,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.McpComponent.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "displayName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DisplayName",
-            "rid": "ri.McpComponent.displayName",
             "status": {
               "type": "active"
             },
@@ -1804,24 +2103,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastBuildAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastBuildAt",
-            "rid": "ri.McpComponent.lastBuildAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.McpComponent.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runtime": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Runtime",
-            "rid": "ri.McpComponent.runtime",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.McpComponent.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resourceCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ResourceCount",
+            "rid": "ri.McpComponent.resourceCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "toolCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ToolCount",
+            "rid": "ri.McpComponent.toolCount",
             "status": {
               "type": "active"
             },
@@ -1862,7 +2185,7 @@
     "ModelAsset": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1871,11 +2194,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "manifests",
-          "cardinality": "MANY",
-          "displayName": "manifests",
-          "linkTypeRid": "ri.ModelAsset.model-asset-referenced-by.BuildManifest",
-          "objectTypeApiName": "BuildManifest",
+          "apiName": "pipelineRecord",
+          "cardinality": "ONE",
+          "displayName": "pipelineRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DeploymentPipeline.pipeline-promotes-model.ModelAsset",
+          "objectTypeApiName": "DeploymentPipeline",
           "status": "ACTIVE"
         }
       ],
@@ -1883,7 +2207,7 @@
         "aliases": [],
         "apiName": "ModelAsset",
         "datasources": [],
-        "description": "An AI model asset stored in the data layer for generation or inference tasks.",
+        "description": "AI model artifact (e.g., Wan2.2 TI2V-5B) tracked through the promotion pipeline from staging to production.",
         "displayName": "Model Asset",
         "icon": {
           "color": "#2D72D2",
@@ -1893,6 +2217,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ModelAsset.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1953,12 +2289,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAvailable": {
+          "isPromoted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAvailable",
-            "rid": "ri.ModelAsset.isAvailable",
+            "displayName": "IsPromoted",
+            "rid": "ri.ModelAsset.isPromoted",
             "status": {
               "type": "active"
             },
@@ -1977,12 +2313,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "modelId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ModelId",
-            "rid": "ri.ModelAsset.modelId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ModelAsset.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2001,12 +2337,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "storagePath": {
+          "promotedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PromotedAt",
+            "rid": "ri.ModelAsset.promotedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StoragePath",
-            "rid": "ri.ModelAsset.storagePath",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ModelAsset.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storageSizeGb": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "StorageSizeGb",
+            "rid": "ri.ModelAsset.storageSizeGb",
             "status": {
               "type": "active"
             },
@@ -2047,7 +2407,7 @@
     "TokenContract": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2056,20 +2416,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "deployments",
-          "cardinality": "MANY",
-          "displayName": "deployments",
-          "linkTypeRid": "ri.TokenContract.token-contract-deployed-via.DeploymentPipeline",
-          "objectTypeApiName": "DeploymentPipeline",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "manifest",
+          "apiName": "pipelineRecord",
           "cardinality": "ONE",
-          "displayName": "manifest",
+          "displayName": "pipelineRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BuildManifest.build-manifest-validates.TokenContract",
-          "objectTypeApiName": "BuildManifest",
+          "linkTypeRid": "ri.DeploymentPipeline.pipeline-deploys-token.TokenContract",
+          "objectTypeApiName": "DeploymentPipeline",
           "status": "ACTIVE"
         }
       ],
@@ -2077,7 +2429,7 @@
         "aliases": [],
         "apiName": "TokenContract",
         "datasources": [],
-        "description": "A Solidity smart contract deployed on-chain for token minting or transfer operations.",
+        "description": "Ethereum Solidity smart contract artifact for USDC test token minting and Safe deployment.",
         "displayName": "Token Contract",
         "icon": {
           "color": "#2D72D2",
@@ -2087,6 +2439,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TokenContract.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "chainId": {
             "dataType": {
               "type": "integer"
@@ -2183,24 +2547,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isMinter": {
+          "minterEnabled": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsMinter",
-            "rid": "ri.TokenContract.isMinter",
+            "displayName": "MinterEnabled",
+            "rid": "ri.TokenContract.minterEnabled",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tokenSymbol": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TokenSymbol",
-            "rid": "ri.TokenContract.tokenSymbol",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TokenContract.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TokenContract.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "safeThreshold": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SafeThreshold",
+            "rid": "ri.TokenContract.safeThreshold",
             "status": {
               "type": "active"
             },
@@ -2237,54 +2625,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "web4OtonamiPipelineGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "web4OtonamiPipelineGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.web4-otonami-pipeline-to-repository-anchor.BuildManifest",
+          "objectTypeApiName": "BuildManifest",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "web4OtonamiPipelineDomainItems",
+          "cardinality": "MANY",
+          "displayName": "web4OtonamiPipelineDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.web4-otonami-pipeline-to-canonical-parent.BuildManifest",
+          "objectTypeApiName": "BuildManifest",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiWeb4",
-    "description": "Ontology for the Itonami Web4 application platform covering token contracts, MCP components, Kotoba S-form state machines, and deployment pipelines.",
-    "displayName": "Itonami Web4 Product Ontology",
+    "description": "Governed ontology for the Web4 MCP component build, Kotoba state compilation, token contract deployment, and model asset promotion pipeline.",
+    "displayName": "Web4 OaC Pipeline Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-web4-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateBuildManifest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    buildTool: {
-      displayName: 'BuildTool';
+    buildTimestamp: {
+      displayName: 'BuildTimestamp';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -22,6 +28,12 @@ export namespace validateBuildManifest {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    dependencyCount: {
+      displayName: 'DependencyCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,32 +53,32 @@ export namespace validateBuildManifest {
       nullable: false;
       type: 'string';
     };
-    generatedAt: {
-      displayName: 'GeneratedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isValid: {
-      displayName: 'IsValid';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    manifestId: {
-      displayName: 'ManifestId';
+    manifestDigest: {
+      displayName: 'ManifestDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sourceArtifact: {
-      displayName: 'SourceArtifact';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetPlatform: {
+      displayName: 'TargetPlatform';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -83,15 +95,25 @@ export namespace validateBuildManifest {
       nullable: false;
       type: 'string';
     };
+    validationPassed: {
+      displayName: 'ValidationPassed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
   };
 
   /**
-   * Runs validation checks on a build manifest and updates the isValid flag.
+   * Runs structural and dependency validation against the build manifest and records the result.
    */
   export interface Params {
-    readonly buildTool: ActionParam.PrimitiveType<'string'>;
+    readonly buildTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly dependencyCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,25 +121,27 @@ export namespace validateBuildManifest {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isValid?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly manifestDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly manifestId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceArtifact: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetPlatform: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly validationPassed?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs validation checks on a build manifest and updates the isValid flag.
+     * Runs structural and dependency validation against the build manifest and records the result.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateBuildManifest.Params,
@@ -132,29 +156,32 @@ export namespace validateBuildManifest {
 }
 
 /**
- * Runs validation checks on a build manifest and updates the isValid flag.
+ * Runs structural and dependency validation against the build manifest and records the result.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} buildTool
+ * @param {ActionParam.PrimitiveType<"timestamp">} buildTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"integer">} [dependencyCount]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isValid]
- * @param {ActionParam.PrimitiveType<"string">} manifestId
- * @param {ActionParam.PrimitiveType<"string">} sourceArtifact
+ * @param {ActionParam.PrimitiveType<"string">} manifestDigest
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetPlatform
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} [validationPassed]
  */
 export interface validateBuildManifest extends ActionDefinition<validateBuildManifest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateBuildManifest';
-    description: 'Runs validation checks on a build manifest and updates the isValid flag.';
+    description: 'Runs structural and dependency validation against the build manifest and records the result.';
     displayName: 'Validate Build Manifest';
     modifiedEntities: {
       BuildManifest: {

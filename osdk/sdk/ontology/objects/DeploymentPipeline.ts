@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TokenContract } from './TokenContract.js';
-import type { McpComponent } from './McpComponent.js';
+import type { ModelAsset } from './ModelAsset.js';
+import type { BuildManifest } from './BuildManifest.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +19,40 @@ import type {
 
 export namespace DeploymentPipeline {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isHealthy'
-    | 'lastRunAt'
-    | 'pipelineId'
-    | 'targetEnvironment'
-    | 'triggerType'
+    | 'ontologyVerificationState'
+    | 'pipelineStatus'
+    | 'repositoryAnchorId'
+    | 'startedAt'
+    | 'triggeredBy'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly contract: $SingleLinkAccessor<TokenContract>;
-    readonly trackedComponents: McpComponent.ObjectSet;
+    readonly manifestRecord: $SingleLinkAccessor<BuildManifest>;
+    readonly modelRecords: ModelAsset.ObjectSet;
+    readonly tokenRecords: TokenContract.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +86,33 @@ export namespace DeploymentPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'IsHealthy'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isHealthy: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRunAt'
+     *   display name: 'PipelineStatus'
      */
-    readonly lastRunAt: $PropType['timestamp'] | undefined;
+    readonly pipelineStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PipelineId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly pipelineId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetEnvironment'
+     *   display name: 'StartedAt'
      */
-    readonly targetEnvironment: $PropType['string'] | undefined;
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TriggerType'
+     *   display name: 'TriggeredBy'
      */
-    readonly triggerType: $PropType['string'] | undefined;
+    readonly triggeredBy: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +155,7 @@ export interface DeploymentPipeline extends $ObjectTypeDefinition {
     strictProps: DeploymentPipeline.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DeploymentPipeline';
-    description: 'A CI/CD pipeline definition for deploying contracts or components to target environments.';
+    description: 'Orchestrated deployment pipeline instance tracking the lifecycle of a Web4 component release.';
     displayName: 'Deployment Pipeline';
     icon: {
       type: 'blueprint';
@@ -148,19 +164,32 @@ export interface DeploymentPipeline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contract: $ObjectMetadata.Link<TokenContract, false>;
-      trackedComponents: $ObjectMetadata.Link<McpComponent, true>;
+      manifestRecord: $ObjectMetadata.Link<BuildManifest, false>;
+      modelRecords: $ObjectMetadata.Link<ModelAsset, true>;
+      tokenRecords: $ObjectMetadata.Link<TokenContract, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +223,33 @@ export interface DeploymentPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsHealthy'
+       *   display name: 'OntologyVerificationState'
        */
-      isHealthy: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRunAt'
+       *   display name: 'PipelineStatus'
        */
-      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      pipelineStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PipelineId'
+       *   display name: 'RepositoryAnchorId'
        */
-      pipelineId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetEnvironment'
+       *   display name: 'StartedAt'
        */
-      targetEnvironment: $PropertyDef<'string', 'nullable', 'single'>;
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TriggerType'
+       *   display name: 'TriggeredBy'
        */
-      triggerType: $PropertyDef<'string', 'nullable', 'single'>;
+      triggeredBy: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

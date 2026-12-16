@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace triggerDeploymentPipeline {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completedAt: {
+      displayName: 'CompletedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,32 +53,32 @@ export namespace triggerDeploymentPipeline {
       nullable: false;
       type: 'string';
     };
-    isHealthy: {
-      displayName: 'IsHealthy';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    lastRunAt: {
-      displayName: 'LastRunAt';
+    pipelineStatus: {
+      displayName: 'PipelineStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
     };
-    pipelineId: {
-      displayName: 'PipelineId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    targetEnvironment: {
-      displayName: 'TargetEnvironment';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    triggerType: {
-      displayName: 'TriggerType';
+    triggeredBy: {
+      displayName: 'TriggeredBy';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,9 +98,13 @@ export namespace triggerDeploymentPipeline {
   };
 
   /**
-   * Manually triggers a deployment pipeline run and records the lastRunAt timestamp.
+   * Creates and starts a new deployment pipeline run for a Web4 component release.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +115,15 @@ export namespace triggerDeploymentPipeline {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isHealthy?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastRunAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly pipelineStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly pipelineId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetEnvironment: ActionParam.PrimitiveType<'string'>;
+    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly triggerType: ActionParam.PrimitiveType<'string'>;
+    readonly triggeredBy: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace triggerDeploymentPipeline {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Manually triggers a deployment pipeline run and records the lastRunAt timestamp.
+     * Creates and starts a new deployment pipeline run for a Web4 component release.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: triggerDeploymentPipeline.Params,
@@ -132,29 +148,31 @@ export namespace triggerDeploymentPipeline {
 }
 
 /**
- * Manually triggers a deployment pipeline run and records the lastRunAt timestamp.
+ * Creates and starts a new deployment pipeline run for a Web4 component release.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isHealthy]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunAt]
- * @param {ActionParam.PrimitiveType<"string">} pipelineId
- * @param {ActionParam.PrimitiveType<"string">} targetEnvironment
- * @param {ActionParam.PrimitiveType<"string">} triggerType
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} pipelineStatus
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
+ * @param {ActionParam.PrimitiveType<"string">} triggeredBy
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface triggerDeploymentPipeline extends ActionDefinition<triggerDeploymentPipeline.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'triggerDeploymentPipeline';
-    description: 'Manually triggers a deployment pipeline run and records the lastRunAt timestamp.';
+    description: 'Creates and starts a new deployment pipeline run for a Web4 component release.';
     displayName: 'Trigger Deployment Pipeline';
     modifiedEntities: {
       DeploymentPipeline: {

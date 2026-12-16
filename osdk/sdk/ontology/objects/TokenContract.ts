@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DeploymentPipeline } from './DeploymentPipeline.js';
-import type { BuildManifest } from './BuildManifest.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +17,7 @@ import type {
 
 export namespace TokenContract {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'chainId'
     | 'contractAddress'
     | 'createdAt'
@@ -26,17 +26,24 @@ export namespace TokenContract {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMinter'
-    | 'tokenSymbol'
+    | 'minterEnabled'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'safeThreshold'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly deployments: DeploymentPipeline.ObjectSet;
-    readonly manifest: $SingleLinkAccessor<BuildManifest>;
+    readonly pipelineRecord: $SingleLinkAccessor<DeploymentPipeline>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +95,27 @@ export namespace TokenContract {
     /**
      *   property status: active
      *
-     *   display name: 'IsMinter'
+     *   display name: 'MinterEnabled'
      */
-    readonly isMinter: $PropType['boolean'] | undefined;
+    readonly minterEnabled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TokenSymbol'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly tokenSymbol: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SafeThreshold'
+     */
+    readonly safeThreshold: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +158,7 @@ export interface TokenContract extends $ObjectTypeDefinition {
     strictProps: TokenContract.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TokenContract';
-    description: 'A Solidity smart contract deployed on-chain for token minting or transfer operations.';
+    description: 'Ethereum Solidity smart contract artifact for USDC test token minting and Safe deployment.';
     displayName: 'Token Contract';
     icon: {
       type: 'blueprint';
@@ -148,19 +167,24 @@ export interface TokenContract extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deployments: $ObjectMetadata.Link<DeploymentPipeline, true>;
-      manifest: $ObjectMetadata.Link<BuildManifest, false>;
+      pipelineRecord: $ObjectMetadata.Link<DeploymentPipeline, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +236,27 @@ export interface TokenContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMinter'
+       *   display name: 'MinterEnabled'
        */
-      isMinter: $PropertyDef<'boolean', 'nullable', 'single'>;
+      minterEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TokenSymbol'
+       *   display name: 'OntologyVerificationState'
        */
-      tokenSymbol: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SafeThreshold'
+       */
+      safeThreshold: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

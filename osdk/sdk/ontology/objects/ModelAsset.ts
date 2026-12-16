@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BuildManifest } from './BuildManifest.js';
+import type { DeploymentPipeline } from './DeploymentPipeline.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,33 @@ import type {
 
 export namespace ModelAsset {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAvailable'
+    | 'isPromoted'
     | 'modelFamily'
-    | 'modelId'
+    | 'ontologyVerificationState'
     | 'parameterCount'
-    | 'storagePath'
+    | 'promotedAt'
+    | 'repositoryAnchorId'
+    | 'storageSizeGb'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly manifests: BuildManifest.ObjectSet;
+    readonly pipelineRecord: $SingleLinkAccessor<DeploymentPipeline>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +77,9 @@ export namespace ModelAsset {
     /**
      *   property status: active
      *
-     *   display name: 'IsAvailable'
+     *   display name: 'IsPromoted'
      */
-    readonly isAvailable: $PropType['boolean'] | undefined;
+    readonly isPromoted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +89,9 @@ export namespace ModelAsset {
     /**
      *   property status: active
      *
-     *   display name: 'ModelId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly modelId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +101,21 @@ export namespace ModelAsset {
     /**
      *   property status: active
      *
-     *   display name: 'StoragePath'
+     *   display name: 'PromotedAt'
      */
-    readonly storagePath: $PropType['string'] | undefined;
+    readonly promotedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageSizeGb'
+     */
+    readonly storageSizeGb: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ModelAsset extends $ObjectTypeDefinition {
     strictProps: ModelAsset.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ModelAsset';
-    description: 'An AI model asset stored in the data layer for generation or inference tasks.';
+    description: 'AI model artifact (e.g., Wan2.2 TI2V-5B) tracked through the promotion pipeline from staging to production.';
     displayName: 'Model Asset';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface ModelAsset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      manifests: $ObjectMetadata.Link<BuildManifest, true>;
+      pipelineRecord: $ObjectMetadata.Link<DeploymentPipeline, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +218,9 @@ export interface ModelAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAvailable'
+       *   display name: 'IsPromoted'
        */
-      isAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPromoted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +230,9 @@ export interface ModelAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ModelId'
+       *   display name: 'OntologyVerificationState'
        */
-      modelId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +242,21 @@ export interface ModelAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StoragePath'
+       *   display name: 'PromotedAt'
        */
-      storagePath: $PropertyDef<'string', 'nullable', 'single'>;
+      promotedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageSizeGb'
+       */
+      storageSizeGb: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

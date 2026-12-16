@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { BuildManifest } from './BuildManifest.js';
 import type { KotobaState } from './KotobaState.js';
-import type { DeploymentPipeline } from './DeploymentPipeline.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,43 +18,52 @@ import type {
 
 export namespace McpComponent {
   export type PropertyKeys =
-    | 'componentId'
+    | 'activatedAt'
+    | 'canonicalTargetId'
+    | 'componentName'
     | 'createdAt'
-    | 'displayName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastBuildAt'
-    | 'runtime'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'resourceCount'
+    | 'toolCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly pipeline: $SingleLinkAccessor<DeploymentPipeline>;
-    readonly stateDefinitions: KotobaState.ObjectSet;
+    readonly manifestRecord: $SingleLinkAccessor<BuildManifest>;
+    readonly stateRecord: $SingleLinkAccessor<KotobaState>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComponentId'
+     *   display name: 'ActivatedAt'
      */
-    readonly componentId: $PropType['string'] | undefined;
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComponentName'
+     */
+    readonly componentName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DisplayName'
-     */
-    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +97,27 @@ export namespace McpComponent {
     /**
      *   property status: active
      *
-     *   display name: 'LastBuildAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastBuildAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Runtime'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runtime: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResourceCount'
+     */
+    readonly resourceCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ToolCount'
+     */
+    readonly toolCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface McpComponent extends $ObjectTypeDefinition {
     strictProps: McpComponent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'McpComponent';
-    description: 'A Model Context Protocol component providing tooling or state integration for the Web4 application.';
+    description: 'A Model Context Protocol component registered in the Web4 registry, exposing tool and resource capabilities.';
     displayName: 'MCP Component';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface McpComponent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      pipeline: $ObjectMetadata.Link<DeploymentPipeline, false>;
-      stateDefinitions: $ObjectMetadata.Link<KotobaState, true>;
+      manifestRecord: $ObjectMetadata.Link<BuildManifest, false>;
+      stateRecord: $ObjectMetadata.Link<KotobaState, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,21 +185,27 @@ export interface McpComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComponentId'
+       *   display name: 'ActivatedAt'
        */
-      componentId: $PropertyDef<'string', 'nullable', 'single'>;
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComponentName'
+       */
+      componentName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DisplayName'
-       */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +239,27 @@ export interface McpComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastBuildAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastBuildAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Runtime'
+       *   display name: 'RepositoryAnchorId'
        */
-      runtime: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResourceCount'
+       */
+      resourceCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ToolCount'
+       */
+      toolCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

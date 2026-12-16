@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,145 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-web4 under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objTokenContract = defineObject({
-  apiName: "TokenContract",
-  displayName: "Token Contract",
-  pluralDisplayName: "Token Contracts",
-  description: "A Solidity smart contract deployed on-chain for token minting or transfer operations.",
+export const objBuildManifest = defineObject({
+  apiName: "BuildManifest",
+  displayName: "Build Manifest",
+  pluralDisplayName: "Build Manifests",
+  description: "Declarative manifest describing a Web4 MCP component build target, its dependencies, and compilation constraints.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    contractAddress: str(),
-    tokenSymbol: str(),
-    chainId: int(),
-    isMinter: bool(),
-    deployedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    manifestDigest: str(),
+    targetPlatform: str(),
+    buildTimestamp: ts(),
+    validationPassed: bool(),
+    dependencyCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objKotobaState = defineObject({
+  apiName: "KotobaState",
+  displayName: "Kotoba State",
+  pluralDisplayName: "Kotoba States",
+  description: "Compiled Kotoba S-form state machine definition used by the Web4 WASM runtime for UI and desktop state transitions.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    stateDigest: str(),
+    stateCount: int(),
+    transitionCount: int(),
+    compiledAt: ts(),
+    wasmReady: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,68 +182,51 @@ export const objMcpComponent = defineObject({
   apiName: "McpComponent",
   displayName: "MCP Component",
   pluralDisplayName: "MCP Components",
-  description: "A Model Context Protocol component providing tooling or state integration for the Web4 application.",
+  description: "A Model Context Protocol component registered in the Web4 registry, exposing tool and resource capabilities.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    componentId: str(),
-    displayName: str(),
-    runtime: str(),
+    componentName: str(),
+    toolCount: int(),
+    resourceCount: int(),
+    activatedAt: ts(),
     isActive: bool(),
-    lastBuildAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objKotobaState = defineObject({
-  apiName: "KotobaState",
-  displayName: "Kotoba State Definition",
-  pluralDisplayName: "Kotoba State Definitions",
-  description: "A Kotoba S-form state machine definition governing application lifecycle transitions.",
+export const objTokenContract = defineObject({
+  apiName: "TokenContract",
+  displayName: "Token Contract",
+  pluralDisplayName: "Token Contracts",
+  description: "Ethereum Solidity smart contract artifact for USDC test token minting and Safe deployment.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    stateName: str(),
-    transitionCount: int(),
-    isTerminal: bool(),
-    compiledAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objDeploymentPipeline = defineObject({
-  apiName: "DeploymentPipeline",
-  displayName: "Deployment Pipeline",
-  pluralDisplayName: "Deployment Pipelines",
-  description: "A CI/CD pipeline definition for deploying contracts or components to target environments.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    pipelineId: str(),
-    targetEnvironment: str(),
-    triggerType: str(),
-    lastRunAt: ts(),
-    isHealthy: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    contractAddress: str(),
+    chainId: int(),
+    deployedAt: ts(),
+    minterEnabled: bool(),
+    safeThreshold: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -179,195 +236,227 @@ export const objModelAsset = defineObject({
   apiName: "ModelAsset",
   displayName: "Model Asset",
   pluralDisplayName: "Model Assets",
-  description: "An AI model asset stored in the data layer for generation or inference tasks.",
+  description: "AI model artifact (e.g., Wan2.2 TI2V-5B) tracked through the promotion pipeline from staging to production.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    modelId: str(),
     modelFamily: str(),
     parameterCount: int(),
-    storagePath: str(),
-    isAvailable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    promotedAt: ts(),
+    isPromoted: bool(),
+    storageSizeGb: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objBuildManifest = defineObject({
-  apiName: "BuildManifest",
-  displayName: "Build Manifest",
-  pluralDisplayName: "Build Manifests",
-  description: "A manifest artifact produced by build tooling to track component or model build state.",
+export const objDeploymentPipeline = defineObject({
+  apiName: "DeploymentPipeline",
+  displayName: "Deployment Pipeline",
+  pluralDisplayName: "Deployment Pipelines",
+  description: "Orchestrated deployment pipeline instance tracking the lifecycle of a Web4 component release.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    manifestId: str(),
-    sourceArtifact: str(),
-    buildTool: str(),
-    generatedAt: ts(),
-    isValid: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    pipelineStatus: str(),
+    triggeredBy: str(),
+    startedAt: ts(),
+    completedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkTokenContractDeployedVia = defineLink({
-  apiName: "tokenContractDeployedVia",
+export const linkBuildManifestForComponent = defineLink({
+  apiName: "buildManifestForComponent",
   one: {
-    object: objTokenContract,
+    object: objBuildManifest,
     metadata: {
-      apiName: "deployments",
-      displayName: "deployments",
-      pluralDisplayName: "deployments",
+      apiName: "componentRecords",
+      displayName: "componentRecords",
+      pluralDisplayName: "componentRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objDeploymentPipeline,
+    object: objMcpComponent,
     metadata: {
-      apiName: "contract",
-      displayName: "contract",
-      pluralDisplayName: "contract",
+      apiName: "manifestRecord",
+      displayName: "manifestRecord",
+      pluralDisplayName: "manifestRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkMcpComponentUsesState = defineLink({
-  apiName: "mcpComponentUsesState",
+export const linkKotobaStateForComponent = defineLink({
+  apiName: "kotobaStateForComponent",
   one: {
-    object: objMcpComponent,
-    metadata: {
-      apiName: "stateDefinitions",
-      displayName: "stateDefinitions",
-      pluralDisplayName: "stateDefinitions",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objKotobaState,
     metadata: {
-      apiName: "component",
-      displayName: "component",
-      pluralDisplayName: "component",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkModelAssetReferencedBy = defineLink({
-  apiName: "modelAssetReferencedBy",
-  one: {
-    object: objModelAsset,
-    metadata: {
-      apiName: "manifests",
-      displayName: "manifests",
-      pluralDisplayName: "manifests",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objBuildManifest,
-    metadata: {
-      apiName: "modelAsset",
-      displayName: "modelAsset",
-      pluralDisplayName: "modelAsset",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkDeploymentPipelineTracks = defineLink({
-  apiName: "deploymentPipelineTracks",
-  one: {
-    object: objDeploymentPipeline,
-    metadata: {
-      apiName: "trackedComponents",
-      displayName: "trackedComponents",
-      pluralDisplayName: "trackedComponents",
+      apiName: "componentRecords",
+      displayName: "componentRecords",
+      pluralDisplayName: "componentRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objMcpComponent,
     metadata: {
-      apiName: "pipeline",
-      displayName: "pipeline",
-      pluralDisplayName: "pipeline",
+      apiName: "stateRecord",
+      displayName: "stateRecord",
+      pluralDisplayName: "stateRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkBuildManifestValidates = defineLink({
-  apiName: "buildManifestValidates",
+export const linkPipelineDeploysToken = defineLink({
+  apiName: "pipelineDeploysToken",
   one: {
-    object: objBuildManifest,
+    object: objDeploymentPipeline,
     metadata: {
-      apiName: "validatedContracts",
-      displayName: "validatedContracts",
-      pluralDisplayName: "validatedContracts",
+      apiName: "tokenRecords",
+      displayName: "tokenRecords",
+      pluralDisplayName: "tokenRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objTokenContract,
     metadata: {
-      apiName: "manifest",
-      displayName: "manifest",
-      pluralDisplayName: "manifest",
+      apiName: "pipelineRecord",
+      displayName: "pipelineRecord",
+      pluralDisplayName: "pipelineRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionDeployTokenContract = defineCreateObjectAction({
-  objectType: objTokenContract,
-  apiName: "deploy-token-contract",
-  displayName: "Deploy Token Contract",
-  description: "Initiates an on-chain deployment of a Solidity token contract via the associated deployment pipeline.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    contractAddress: reqStr(),
-    tokenSymbol: reqStr(),
-    chainId: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkPipelinePromotesModel = defineLink({
+  apiName: "pipelinePromotesModel",
+  one: {
+    object: objDeploymentPipeline,
+    metadata: {
+      apiName: "modelRecords",
+      displayName: "modelRecords",
+      pluralDisplayName: "modelRecords",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objModelAsset,
+    metadata: {
+      apiName: "pipelineRecord",
+      displayName: "pipelineRecord",
+      pluralDisplayName: "pipelineRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkManifestTriggersPipeline = defineLink({
+  apiName: "manifestTriggersPipeline",
+  one: {
+    object: objBuildManifest,
+    metadata: {
+      apiName: "pipelineRecords",
+      displayName: "pipelineRecords",
+      pluralDisplayName: "pipelineRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDeploymentPipeline,
+    metadata: {
+      apiName: "manifestRecord",
+      displayName: "manifestRecord",
+      pluralDisplayName: "manifestRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "web4OtonamiPipelineToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "web4OtonamiPipelineGovernedRecords",
+      displayName: "web4OtonamiPipelineGovernedRecords",
+      pluralDisplayName: "web4OtonamiPipelineGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBuildManifest,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "web4OtonamiPipelineToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "web4OtonamiPipelineDomainItems",
+      displayName: "web4OtonamiPipelineDomainItems",
+      pluralDisplayName: "web4OtonamiPipelineDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBuildManifest,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionActivateMcpComponent = defineCreateObjectAction({
   objectType: objMcpComponent,
   apiName: "activate-mcp-component",
   displayName: "Activate MCP Component",
-  description: "Marks an MCP component as active and triggers a build verification check.",
+  description: "Activates a registered MCP component, making its tools and resources available to the Web4 runtime.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    componentId: reqStr(),
-    displayName: reqStr(),
-    runtime: reqStr(),
+    componentName: reqStr(),
+    toolCount: reqInt(),
+    resourceCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -380,13 +469,32 @@ export const actionCompileKotobaState = defineCreateObjectAction({
   objectType: objKotobaState,
   apiName: "compile-kotoba-state",
   displayName: "Compile Kotoba State",
-  description: "Compiles a Kotoba S-form state definition to WASM and updates the compiledAt timestamp.",
+  description: "Compiles a .kotoba S-form source into WASM binary and updates the state digest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    stateName: reqStr(),
+    stateDigest: reqStr(),
+    stateCount: reqInt(),
     transitionCount: reqInt(),
-    isTerminal: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDeployTokenContract = defineCreateObjectAction({
+  objectType: objTokenContract,
+  apiName: "deploy-token-contract",
+  displayName: "Deploy Token Contract",
+  description: "Initiates on-chain deployment of the Solidity token contract via Foundry scripts.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    contractAddress: reqStr(),
+    chainId: reqInt(),
+    deployedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -399,32 +507,13 @@ export const actionPromoteModelAsset = defineCreateObjectAction({
   objectType: objModelAsset,
   apiName: "promote-model-asset",
   displayName: "Promote Model Asset",
-  description: "Promotes a model asset from development to available status for inference use.",
+  description: "Promotes a model asset from staging to production, updating promotion status and timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    modelId: reqStr(),
     modelFamily: reqStr(),
     parameterCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionValidateBuildManifest = defineCreateObjectAction({
-  objectType: objBuildManifest,
-  apiName: "validate-build-manifest",
-  displayName: "Validate Build Manifest",
-  description: "Runs validation checks on a build manifest and updates the isValid flag.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    manifestId: reqStr(),
-    sourceArtifact: reqStr(),
-    buildTool: reqStr(),
+    promotedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -437,13 +526,32 @@ export const actionTriggerDeploymentPipeline = defineCreateObjectAction({
   objectType: objDeploymentPipeline,
   apiName: "trigger-deployment-pipeline",
   displayName: "Trigger Deployment Pipeline",
-  description: "Manually triggers a deployment pipeline run and records the lastRunAt timestamp.",
+  description: "Creates and starts a new deployment pipeline run for a Web4 component release.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    pipelineId: reqStr(),
-    targetEnvironment: reqStr(),
-    triggerType: reqStr(),
+    pipelineStatus: reqStr(),
+    triggeredBy: reqStr(),
+    startedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionValidateBuildManifest = defineCreateObjectAction({
+  objectType: objBuildManifest,
+  apiName: "validate-build-manifest",
+  displayName: "Validate Build Manifest",
+  description: "Runs structural and dependency validation against the build manifest and records the result.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    manifestDigest: reqStr(),
+    targetPlatform: reqStr(),
+    buildTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

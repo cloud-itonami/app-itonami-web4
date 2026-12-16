@@ -17,23 +17,33 @@ import type {
 
 export namespace KotobaState {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'compiledAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isTerminal'
-    | 'stateName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'stateCount'
+    | 'stateDigest'
     | 'transitionCount'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'wasmReady';
 
   export interface Links {
-    readonly component: $SingleLinkAccessor<McpComponent>;
+    readonly componentRecords: McpComponent.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +83,27 @@ export namespace KotobaState {
     /**
      *   property status: active
      *
-     *   display name: 'IsTerminal'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isTerminal: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StateName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stateName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StateCount'
+     */
+    readonly stateCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StateDigest'
+     */
+    readonly stateDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,6 +122,12 @@ export namespace KotobaState {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WasmReady'
+     */
+    readonly wasmReady: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,8 +158,8 @@ export interface KotobaState extends $ObjectTypeDefinition {
     strictProps: KotobaState.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaState';
-    description: 'A Kotoba S-form state machine definition governing application lifecycle transitions.';
-    displayName: 'Kotoba State Definition';
+    description: 'Compiled Kotoba S-form state machine definition used by the Web4 WASM runtime for UI and desktop state transitions.';
+    displayName: 'Kotoba State';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +167,24 @@ export interface KotobaState extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      component: $ObjectMetadata.Link<McpComponent, false>;
+      componentRecords: $ObjectMetadata.Link<McpComponent, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +224,27 @@ export interface KotobaState extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsTerminal'
+       *   display name: 'OntologyVerificationState'
        */
-      isTerminal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StateName'
+       *   display name: 'RepositoryAnchorId'
        */
-      stateName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StateCount'
+       */
+      stateCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StateDigest'
+       */
+      stateDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,6 +263,12 @@ export interface KotobaState extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WasmReady'
+       */
+      wasmReady: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.KotobaState';
     status: 'ACTIVE';

@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.itonamiweb4ontology.ontology
+(ontology cloud.itonami.web4otonamipipeline.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-web4")
-  (:iri-base "https://itonami.cloud/ns/itonami-web4-ontology#")
+  (:iri-base "https://itonami.cloud/ns/web4-otonami-pipeline#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :itonami-web4-ontology/TokenContract
+  (class :web4-otonami-pipeline/BuildManifest
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-web4-ontology/DomainGovernedArtifact])
-    (:primary-key :itonami-web4-ontology/entityId)
-    (:required [:itonami-web4-ontology/entityId :itonami-web4-ontology/contractAddress :itonami-web4-ontology/tokenSymbol :itonami-web4-ontology/chainId :itonami-web4-ontology/isMinter :itonami-web4-ontology/deployedAt])
-    (:invariant "A TokenContract must have a valid contractAddress and chainId before isMinter can be set to true.")
-    (:meaning "governs"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :web4-otonami-pipeline/entityId)
+    (:required [:web4-otonami-pipeline/entityId :web4-otonami-pipeline/manifestDigest :web4-otonami-pipeline/targetPlatform :web4-otonami-pipeline/buildTimestamp :web4-otonami-pipeline/validationPassed :web4-otonami-pipeline/dependencyCount])
+    (:invariant "Every KotobaState must have a valid stateDigest and wasmReady must be true before activation.")
+    (:meaning "State transition engine governing Web4 UI and desktop state flows"))
 
-  (class :itonami-web4-ontology/McpComponent
+  (class :web4-otonami-pipeline/KotobaState
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-web4-ontology/DomainGovernedArtifact])
-    (:primary-key :itonami-web4-ontology/entityId)
-    (:required [:itonami-web4-ontology/entityId :itonami-web4-ontology/componentId :itonami-web4-ontology/displayName :itonami-web4-ontology/runtime :itonami-web4-ontology/isActive :itonami-web4-ontology/lastBuildAt])
-    (:invariant "An McpComponent cannot be isActive unless its lastBuildAt is within the last 24 hours.")
-    (:meaning "governs"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :web4-otonami-pipeline/entityId)
+    (:required [:web4-otonami-pipeline/entityId :web4-otonami-pipeline/stateDigest :web4-otonami-pipeline/stateCount :web4-otonami-pipeline/transitionCount :web4-otonami-pipeline/compiledAt :web4-otonami-pipeline/wasmReady])
+    (:invariant "A McpComponent cannot be active without a linked BuildManifest with validationPassed equal to true.")
+    (:meaning "Central registry tracking active MCP components and their capabilities"))
 
-  (class :itonami-web4-ontology/KotobaState
+  (class :web4-otonami-pipeline/McpComponent
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-web4-ontology/DomainGovernedArtifact])
-    (:primary-key :itonami-web4-ontology/entityId)
-    (:required [:itonami-web4-ontology/entityId :itonami-web4-ontology/stateName :itonami-web4-ontology/transitionCount :itonami-web4-ontology/isTerminal :itonami-web4-ontology/compiledAt])
-    (:invariant "A KotobaState marked isTerminal must have transitionCount equal to zero.")
-    (:meaning "governs"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :web4-otonami-pipeline/entityId)
+    (:required [:web4-otonami-pipeline/entityId :web4-otonami-pipeline/componentName :web4-otonami-pipeline/toolCount :web4-otonami-pipeline/resourceCount :web4-otonami-pipeline/activatedAt :web4-otonami-pipeline/isActive])
+    (:invariant "A TokenContract must have a non-empty contractAddress and minterEnabled must reflect the GCCMinter deployment status.")
+    (:meaning "On-chain token contract lifecycle ledger for USDC test tokens"))
 
-  (class :itonami-web4-ontology/DeploymentPipeline
+  (class :web4-otonami-pipeline/TokenContract
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-web4-ontology/DomainGovernedArtifact])
-    (:primary-key :itonami-web4-ontology/entityId)
-    (:required [:itonami-web4-ontology/entityId :itonami-web4-ontology/pipelineId :itonami-web4-ontology/targetEnvironment :itonami-web4-ontology/triggerType :itonami-web4-ontology/lastRunAt :itonami-web4-ontology/isHealthy])
-    (:invariant "A ModelAsset cannot have isAvailable set to true unless storagePath is non-empty.")
-    (:meaning "governs"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :web4-otonami-pipeline/entityId)
+    (:required [:web4-otonami-pipeline/entityId :web4-otonami-pipeline/contractAddress :web4-otonami-pipeline/chainId :web4-otonami-pipeline/deployedAt :web4-otonami-pipeline/minterEnabled :web4-otonami-pipeline/safeThreshold])
+    (:invariant "A ModelAsset cannot be promoted (isPromoted=true) unless a linked DeploymentPipeline has pipelineStatus equal to succeeded.")
+    (:meaning "Gate controlling promotion of AI model assets from staging to production"))
 
-  (class :itonami-web4-ontology/ModelAsset
+  (class :web4-otonami-pipeline/ModelAsset
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-web4-ontology/DomainGovernedArtifact])
-    (:primary-key :itonami-web4-ontology/entityId)
-    (:required [:itonami-web4-ontology/entityId :itonami-web4-ontology/modelId :itonami-web4-ontology/modelFamily :itonami-web4-ontology/parameterCount :itonami-web4-ontology/storagePath :itonami-web4-ontology/isAvailable])
-    (:invariant "A BuildManifest with isValid true must have a generatedAt timestamp older than 1 hour.")
-    (:meaning "governs"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :web4-otonami-pipeline/entityId)
+    (:required [:web4-otonami-pipeline/entityId :web4-otonami-pipeline/modelFamily :web4-otonami-pipeline/parameterCount :web4-otonami-pipeline/promotedAt :web4-otonami-pipeline/isPromoted :web4-otonami-pipeline/storageSizeGb])
+    (:invariant "A DeploymentPipeline must have a linked BuildManifest and egressPermitted must be explicitly set before execution.")
+    (:meaning "Orchestrator coordinating multi-artifact deployment sequences"))
 
-  (class :itonami-web4-ontology/BuildManifest
+  (class :web4-otonami-pipeline/DeploymentPipeline
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-web4-ontology/DomainGovernedArtifact])
-    (:primary-key :itonami-web4-ontology/entityId)
-    (:required [:itonami-web4-ontology/entityId :itonami-web4-ontology/manifestId :itonami-web4-ontology/sourceArtifact :itonami-web4-ontology/buildTool :itonami-web4-ontology/generatedAt :itonami-web4-ontology/isValid])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :web4-otonami-pipeline/entityId)
+    (:required [:web4-otonami-pipeline/entityId :web4-otonami-pipeline/pipelineStatus :web4-otonami-pipeline/triggeredBy :web4-otonami-pipeline/startedAt :web4-otonami-pipeline/completedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A manifest artifact produced by build tooling to track component or model build state."))
+    (:meaning "Orchestrated deployment pipeline instance tracking the lifecycle of a Web4 component release."))
 
-  (relation :itonami-web4-ontology/tokenContractDeployedVia
-    (:from :itonami-web4-ontology/TokenContract)
-    (:to :itonami-web4-ontology/DeploymentPipeline)
-    (:foreign-key :itonami-web4-ontology/entityId))
+  (relation :web4-otonami-pipeline/buildManifestForComponent
+    (:from :web4-otonami-pipeline/BuildManifest)
+    (:to :web4-otonami-pipeline/McpComponent)
+    (:foreign-key :web4-otonami-pipeline/entityId))
 
-  (relation :itonami-web4-ontology/mcpComponentUsesState
-    (:from :itonami-web4-ontology/McpComponent)
-    (:to :itonami-web4-ontology/KotobaState)
-    (:foreign-key :itonami-web4-ontology/entityId))
+  (relation :web4-otonami-pipeline/kotobaStateForComponent
+    (:from :web4-otonami-pipeline/KotobaState)
+    (:to :web4-otonami-pipeline/McpComponent)
+    (:foreign-key :web4-otonami-pipeline/entityId))
 
-  (relation :itonami-web4-ontology/modelAssetReferencedBy
-    (:from :itonami-web4-ontology/ModelAsset)
-    (:to :itonami-web4-ontology/BuildManifest)
-    (:foreign-key :itonami-web4-ontology/entityId))
+  (relation :web4-otonami-pipeline/pipelineDeploysToken
+    (:from :web4-otonami-pipeline/DeploymentPipeline)
+    (:to :web4-otonami-pipeline/TokenContract)
+    (:foreign-key :web4-otonami-pipeline/entityId))
 
-  (relation :itonami-web4-ontology/deploymentPipelineTracks
-    (:from :itonami-web4-ontology/DeploymentPipeline)
-    (:to :itonami-web4-ontology/McpComponent)
-    (:foreign-key :itonami-web4-ontology/entityId))
+  (relation :web4-otonami-pipeline/pipelinePromotesModel
+    (:from :web4-otonami-pipeline/DeploymentPipeline)
+    (:to :web4-otonami-pipeline/ModelAsset)
+    (:foreign-key :web4-otonami-pipeline/entityId))
 
-  (relation :itonami-web4-ontology/buildManifestValidates
-    (:from :itonami-web4-ontology/BuildManifest)
-    (:to :itonami-web4-ontology/TokenContract)
-    (:foreign-key :itonami-web4-ontology/entityId))
+  (relation :web4-otonami-pipeline/manifestTriggersPipeline
+    (:from :web4-otonami-pipeline/BuildManifest)
+    (:to :web4-otonami-pipeline/DeploymentPipeline)
+    (:foreign-key :web4-otonami-pipeline/entityId))
 
-  (action :itonami-web4-ontology/deploy-token-contract
-    (:target :itonami-web4-ontology/TokenContract)
+  (cross-relation :web4-otonami-pipeline/web4OtonamiPipelineToRepositoryAnchor
+    (:from :web4-otonami-pipeline/BuildManifest)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :web4-otonami-pipeline/repositoryAnchorId))
+
+  (cross-relation :web4-otonami-pipeline/web4OtonamiPipelineToCanonicalParent
+    (:from :web4-otonami-pipeline/BuildManifest)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :web4-otonami-pipeline/canonicalTargetId))
+
+  (action :web4-otonami-pipeline/activate-mcp-component
+    (:target :web4-otonami-pipeline/McpComponent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates an on-chain deployment of a Solidity token contract via the associated deployment pipeline."))
+    (:meaning "Activates a registered MCP component, making its tools and resources available to the Web4 runtime."))
 
-  (action :itonami-web4-ontology/activate-mcp-component
-    (:target :itonami-web4-ontology/McpComponent)
+  (action :web4-otonami-pipeline/compile-kotoba-state
+    (:target :web4-otonami-pipeline/KotobaState)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks an MCP component as active and triggers a build verification check."))
+    (:meaning "Compiles a .kotoba S-form source into WASM binary and updates the state digest."))
 
-  (action :itonami-web4-ontology/compile-kotoba-state
-    (:target :itonami-web4-ontology/KotobaState)
+  (action :web4-otonami-pipeline/deploy-token-contract
+    (:target :web4-otonami-pipeline/TokenContract)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Compiles a Kotoba S-form state definition to WASM and updates the compiledAt timestamp."))
+    (:meaning "Initiates on-chain deployment of the Solidity token contract via Foundry scripts."))
 
-  (action :itonami-web4-ontology/promote-model-asset
-    (:target :itonami-web4-ontology/ModelAsset)
+  (action :web4-otonami-pipeline/promote-model-asset
+    (:target :web4-otonami-pipeline/ModelAsset)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Promotes a model asset from development to available status for inference use."))
+    (:meaning "Promotes a model asset from staging to production, updating promotion status and timestamp."))
 
-  (action :itonami-web4-ontology/validate-build-manifest
-    (:target :itonami-web4-ontology/BuildManifest)
+  (action :web4-otonami-pipeline/trigger-deployment-pipeline
+    (:target :web4-otonami-pipeline/DeploymentPipeline)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Runs validation checks on a build manifest and updates the isValid flag."))
+    (:meaning "Creates and starts a new deployment pipeline run for a Web4 component release."))
 
-  (action :itonami-web4-ontology/trigger-deployment-pipeline
-    (:target :itonami-web4-ontology/DeploymentPipeline)
+  (action :web4-otonami-pipeline/validate-build-manifest
+    (:target :web4-otonami-pipeline/BuildManifest)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Manually triggers a deployment pipeline run and records the lastRunAt timestamp."))
+    (:meaning "Runs structural and dependency validation against the build manifest and records the result."))
 
 )

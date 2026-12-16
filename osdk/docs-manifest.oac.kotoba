@@ -1,0 +1,54 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-web4
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.web4otonamipipeline.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-web4")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 7)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 6211)
+    (:md/sha256 "095ae32a3fffbc703ef2ede764345ff47ec4995c704a12b0324f485b260cb455"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 579)
+    (:md/sha256 "a44b6154e616ab2f49110b27ebb36013105440af4da3bf920594ea4d550bd348"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "appview/README.md")
+    (:md/role :readme)
+    (:md/bytes 426)
+    (:md/sha256 "7aa900f16bbc920f57d3b08f11447e7f0665be6c4a8b409ecedb667f44d4c362"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "contracts/usdc-test-t0k3n8x/SAFE_DEPLOYMENT.md")
+    (:md/role :doc)
+    (:md/bytes 5319)
+    (:md/sha256 "7fe9b5bd0d52d322460ca70b01d704169999f31f22e9da1e99d099fb6c9460ec"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "data/S3_MODEL_LAYOUT.md")
+    (:md/role :doc)
+    (:md/bytes 800)
+    (:md/sha256 "96fae1ff2471095efd64a2e8e807a7b0af2212631f77b7f615996363b7d2f8c6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "data/wan2.2-ti2v-5b/README.md")
+    (:md/role :readme)
+    (:md/bytes 326)
+    (:md/sha256 "c6b21c3f754bade8f03c885439fb198143acf1d2445b0e8c22e3860477715dbd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 7519)
+    (:md/sha256 "bba88ce82afdd842ad36d8883c9019154fbc454cdcb4fecf9d354da16cb1a7c0"))
+
+)
