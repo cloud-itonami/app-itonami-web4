@@ -14,9 +14,11 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   BuildManifest,
   DeploymentPipeline,
+  RepositoryAnchor,
   KotobaState,
   McpComponent,
   ModelAsset,
+  SekaiShushuDomain,
   TokenContract,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

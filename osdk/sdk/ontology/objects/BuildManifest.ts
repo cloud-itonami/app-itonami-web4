@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ModelAsset } from './ModelAsset.js';
-import type { TokenContract } from './TokenContract.js';
+import type { McpComponent } from './McpComponent.js';
+import type { DeploymentPipeline } from './DeploymentPipeline.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +20,54 @@ import type {
 
 export namespace BuildManifest {
   export type PropertyKeys =
-    | 'buildTool'
+    | 'buildTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'dependencyCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generatedAt'
     | 'governanceStatus'
-    | 'isValid'
-    | 'manifestId'
-    | 'sourceArtifact'
+    | 'manifestDigest'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetPlatform'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'validationPassed';
 
   export interface Links {
-    readonly modelAsset: $SingleLinkAccessor<ModelAsset>;
-    readonly validatedContracts: TokenContract.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly componentRecords: McpComponent.ObjectSet;
+    readonly pipelineRecords: DeploymentPipeline.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BuildTool'
+     *   display name: 'BuildTimestamp'
      */
-    readonly buildTool: $PropType['string'] | undefined;
+    readonly buildTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DependencyCount'
+     */
+    readonly dependencyCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +89,33 @@ export namespace BuildManifest {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
-     */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsValid'
+     *   display name: 'ManifestDigest'
      */
-    readonly isValid: $PropType['boolean'] | undefined;
+    readonly manifestDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manifestId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceArtifact'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceArtifact: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetPlatform'
+     */
+    readonly targetPlatform: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,6 +128,12 @@ export namespace BuildManifest {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationPassed'
+     */
+    readonly validationPassed: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +164,7 @@ export interface BuildManifest extends $ObjectTypeDefinition {
     strictProps: BuildManifest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BuildManifest';
-    description: 'A manifest artifact produced by build tooling to track component or model build state.';
+    description: 'Declarative manifest describing a Web4 MCP component build target, its dependencies, and compilation constraints.';
     displayName: 'Build Manifest';
     icon: {
       type: 'blueprint';
@@ -148,14 +173,16 @@ export interface BuildManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      modelAsset: $ObjectMetadata.Link<ModelAsset, false>;
-      validatedContracts: $ObjectMetadata.Link<TokenContract, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      componentRecords: $ObjectMetadata.Link<McpComponent, true>;
+      pipelineRecords: $ObjectMetadata.Link<DeploymentPipeline, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +191,27 @@ export interface BuildManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BuildTool'
+       *   display name: 'BuildTimestamp'
        */
-      buildTool: $PropertyDef<'string', 'nullable', 'single'>;
+      buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DependencyCount'
+       */
+      dependencyCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +233,33 @@ export interface BuildManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
-       */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsValid'
+       *   display name: 'ManifestDigest'
        */
-      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      manifestDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestId'
+       *   display name: 'OntologyVerificationState'
        */
-      manifestId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceArtifact'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceArtifact: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetPlatform'
+       */
+      targetPlatform: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,6 +272,12 @@ export interface BuildManifest extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationPassed'
+       */
+      validationPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.BuildManifest';
     status: 'ACTIVE';

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deployTokenContract {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     chainId: {
       displayName: 'ChainId';
       multiplicity: false;
@@ -32,7 +38,7 @@ export namespace deployTokenContract {
     deployedAt: {
       displayName: 'DeployedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -59,17 +65,29 @@ export namespace deployTokenContract {
       nullable: false;
       type: 'string';
     };
-    isMinter: {
-      displayName: 'IsMinter';
+    minterEnabled: {
+      displayName: 'MinterEnabled';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    tokenSymbol: {
-      displayName: 'TokenSymbol';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    safeThreshold: {
+      displayName: 'SafeThreshold';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +104,18 @@ export namespace deployTokenContract {
   };
 
   /**
-   * Initiates an on-chain deployment of a Solidity token contract via the associated deployment pipeline.
+   * Initiates on-chain deployment of the Solidity token contract via Foundry scripts.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly chainId: ActionParam.PrimitiveType<'integer'>;
 
     readonly contractAddress: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deployedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly deployedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +125,13 @@ export namespace deployTokenContract {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isMinter?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly minterEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly tokenSymbol: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly safeThreshold?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace deployTokenContract {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates an on-chain deployment of a Solidity token contract via the associated deployment pipeline.
+     * Initiates on-chain deployment of the Solidity token contract via Foundry scripts.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deployTokenContract.Params,
@@ -132,29 +156,32 @@ export namespace deployTokenContract {
 }
 
 /**
- * Initiates an on-chain deployment of a Solidity token contract via the associated deployment pipeline.
+ * Initiates on-chain deployment of the Solidity token contract via Foundry scripts.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"integer">} chainId
  * @param {ActionParam.PrimitiveType<"string">} contractAddress
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [deployedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} deployedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isMinter]
- * @param {ActionParam.PrimitiveType<"string">} tokenSymbol
+ * @param {ActionParam.PrimitiveType<"boolean">} [minterEnabled]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [safeThreshold]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deployTokenContract extends ActionDefinition<deployTokenContract.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deployTokenContract';
-    description: 'Initiates an on-chain deployment of a Solidity token contract via the associated deployment pipeline.';
+    description: 'Initiates on-chain deployment of the Solidity token contract via Foundry scripts.';
     displayName: 'Deploy Token Contract';
     modifiedEntities: {
       TokenContract: {

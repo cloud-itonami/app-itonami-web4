@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace compileKotobaState {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     compiledAt: {
       displayName: 'CompiledAt';
       multiplicity: false;
@@ -47,14 +53,26 @@ export namespace compileKotobaState {
       nullable: false;
       type: 'string';
     };
-    isTerminal: {
-      displayName: 'IsTerminal';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    stateCount: {
+      displayName: 'StateCount';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'integer';
     };
-    stateName: {
-      displayName: 'StateName';
+    stateDigest: {
+      displayName: 'StateDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -77,12 +95,20 @@ export namespace compileKotobaState {
       nullable: false;
       type: 'string';
     };
+    wasmReady: {
+      displayName: 'WasmReady';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
   };
 
   /**
-   * Compiles a Kotoba S-form state definition to WASM and updates the compiledAt timestamp.
+   * Compiles a .kotoba S-form source into WASM binary and updates the state digest.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly compiledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -95,21 +121,27 @@ export namespace compileKotobaState {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isTerminal: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly stateName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly stateCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly stateDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly transitionCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly wasmReady?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Compiles a Kotoba S-form state definition to WASM and updates the compiledAt timestamp.
+     * Compiles a .kotoba S-form source into WASM binary and updates the state digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: compileKotobaState.Params,
@@ -124,28 +156,32 @@ export namespace compileKotobaState {
 }
 
 /**
- * Compiles a Kotoba S-form state definition to WASM and updates the compiledAt timestamp.
+ * Compiles a .kotoba S-form source into WASM binary and updates the state digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [compiledAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isTerminal
- * @param {ActionParam.PrimitiveType<"string">} stateName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} stateCount
+ * @param {ActionParam.PrimitiveType<"string">} stateDigest
  * @param {ActionParam.PrimitiveType<"integer">} transitionCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} [wasmReady]
  */
 export interface compileKotobaState extends ActionDefinition<compileKotobaState.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'compileKotobaState';
-    description: 'Compiles a Kotoba S-form state definition to WASM and updates the compiledAt timestamp.';
+    description: 'Compiles a .kotoba S-form source into WASM binary and updates the state digest.';
     displayName: 'Compile Kotoba State';
     modifiedEntities: {
       KotobaState: {

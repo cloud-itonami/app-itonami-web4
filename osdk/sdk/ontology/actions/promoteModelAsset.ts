@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteModelAsset {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,8 +47,8 @@ export namespace promoteModelAsset {
       nullable: false;
       type: 'string';
     };
-    isAvailable: {
-      displayName: 'IsAvailable';
+    isPromoted: {
+      displayName: 'IsPromoted';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -53,10 +59,10 @@ export namespace promoteModelAsset {
       nullable: false;
       type: 'string';
     };
-    modelId: {
-      displayName: 'ModelId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     parameterCount: {
@@ -65,11 +71,23 @@ export namespace promoteModelAsset {
       nullable: false;
       type: 'integer';
     };
-    storagePath: {
-      displayName: 'StoragePath';
+    promotedAt: {
+      displayName: 'PromotedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    storageSizeGb: {
+      displayName: 'StorageSizeGb';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +104,11 @@ export namespace promoteModelAsset {
   };
 
   /**
-   * Promotes a model asset from development to available status for inference use.
+   * Promotes a model asset from staging to production, updating promotion status and timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +119,19 @@ export namespace promoteModelAsset {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAvailable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isPromoted?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly modelFamily: ActionParam.PrimitiveType<'string'>;
 
-    readonly modelId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly parameterCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly storagePath?: ActionParam.PrimitiveType<'string'> | null;
+    readonly promotedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly storageSizeGb?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace promoteModelAsset {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Promotes a model asset from development to available status for inference use.
+     * Promotes a model asset from staging to production, updating promotion status and timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteModelAsset.Params,
@@ -132,29 +156,32 @@ export namespace promoteModelAsset {
 }
 
 /**
- * Promotes a model asset from development to available status for inference use.
+ * Promotes a model asset from staging to production, updating promotion status and timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAvailable]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPromoted]
  * @param {ActionParam.PrimitiveType<"string">} modelFamily
- * @param {ActionParam.PrimitiveType<"string">} modelId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} parameterCount
- * @param {ActionParam.PrimitiveType<"string">} [storagePath]
+ * @param {ActionParam.PrimitiveType<"timestamp">} promotedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [storageSizeGb]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface promoteModelAsset extends ActionDefinition<promoteModelAsset.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteModelAsset';
-    description: 'Promotes a model asset from development to available status for inference use.';
+    description: 'Promotes a model asset from staging to production, updating promotion status and timestamp.';
     displayName: 'Promote Model Asset';
     modifiedEntities: {
       ModelAsset: {
